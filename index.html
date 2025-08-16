@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edição do Futuro - Transforme Seu Negócio com IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for animations and premium feel */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0A0A;
+            color: #E2E8F0;
+        }
+
+        /* Animated gradient background for hero and final CTA */
+        .animated-gradient {
+            background: linear-gradient(135deg, #0A0A0A, #111827, #0A0A0A, #1E293B);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Fade-in on scroll animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Simple spinner animation */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-left-color: #3B82F6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+
+        /* Accordion icon transition */
+        .accordion-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .accordion-button[aria-expanded="true"] .accordion-icon {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-white">Edição do Futuro</h1>
+            <a href="#cta-final" class="hidden sm:inline-block bg-blue-600 text-white font-bold py-2 px-5 rounded-lg hover:bg-blue-500 transition-colors">
+                Agendar Demo
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Hero -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden animated-gradient pt-20">
+            <div class="absolute inset-0 bg-black/50"></div>
+            <div class="relative container mx-auto px-6 text-center z-10">
+                <div class="fade-in">
+                    <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-6">
+                        A Próxima Edição da Sua Empresa Começa Agora
+                    </h2>
+                    <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10">
+                        Integre Inteligência Artificial, Automação e Estratégias Inovadoras para um Crescimento Exponencial.
+                    </p>
+                    <a href="#cta-final" class="bg-blue-600 text-white font-bold py-4 px-10 rounded-lg text-lg hover:bg-blue-500 transition-transform hover:scale-105 transform inline-block">
+                        QUERO TRANSFORMAR MEU NEGÓCIO
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1.5: Gemini AI Feature -->
+        <section id="gemini-feature" class="py-20 sm:py-32 bg-black">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 max-w-3xl mx-auto">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">✨ Descubra o Potencial da IA para o Seu Negócio</h3>
+                    <p class="text-slate-400 mt-4">Não sabe por onde começar? Descreva seu setor ou tipo de negócio e nossa IA irá gerar ideias personalizadas para você em segundos.</p>
+                </div>
+                <div class="max-w-xl mx-auto">
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <input type="text" id="business-input" class="w-full bg-gray-900/50 border border-gray-700 rounded-lg px-5 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: e-commerce de moda, restaurante, etc.">
+                        <button id="generate-ideas-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-500 transition-colors flex-shrink-0">
+                            Gerar Ideias
+                        </button>
+                    </div>
+                </div>
+                <div id="ideas-output" class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- AI-generated ideas will be displayed here -->
+                </div>
+                 <div id="loading-spinner" class="hidden justify-center mt-8">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Benefit Cards -->
+        <section id="benefits" class="py-20 sm:py-32">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Vantagens Competitivas Imediatas</h3>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Nossa metodologia foca em três pilares essenciais para o sucesso no cenário atual.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="fade-in bg-gray-900/50 border border-gray-800 p-8 rounded-2xl transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-600/10">
+                        <img src="https://placehold.co/600x400/111827/FFFFFF?text=Inova%C3%A7%C3%A3o" alt="Imagem representando inovação acelerada" class="rounded-lg mb-6 w-full h-48 object-cover">
+                        <h4 class="text-2xl font-bold text-white mb-3">Inovação Acelerada</h4>
+                        <p class="text-slate-400">Implemente soluções de IA que otimizam processos e criam novas oportunidades de mercado, colocando você à frente da concorrência.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="fade-in bg-gray-900/50 border border-gray-800 p-8 rounded-2xl transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-600/10" style="transition-delay: 150ms;">
+                        <img src="https://placehold.co/600x400/111827/FFFFFF?text=Efici%C3%AAncia" alt="Imagem representando eficiência exponencial" class="rounded-lg mb-6 w-full h-48 object-cover">
+                        <h4 class="text-2xl font-bold text-white mb-3">Eficiência Exponencial</h4>
+                        <p class="text-slate-400">Automatize tarefas repetitivas e libere sua equipe para focar no que realmente importa: a estratégia e a criatividade.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="fade-in bg-gray-900/50 border border-gray-800 p-8 rounded-2xl transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-600/10" style="transition-delay: 300ms;">
+                        <img src="https://placehold.co/600x400/111827/FFFFFF?text=Dados" alt="Imagem representando decisões baseadas em dados" class="rounded-lg mb-6 w-full h-48 object-cover">
+                        <h4 class="text-2xl font-bold text-white mb-3">Decisões Baseadas em Dados</h4>
+                        <p class="text-slate-400">Transforme dados brutos em insights preditivos e poderosos para guiar cada passo do seu crescimento com precisão cirúrgica.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Social Proof Slider -->
+        <section id="social-proof" class="py-20 sm:py-32 bg-black">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Junte-se a Líderes que Já Estão no Futuro</h3>
+                </div>
+                <div id="testimonial-slider" class="relative max-w-3xl mx-auto text-center fade-in">
+                    <!-- Testimonials will be injected here by JS -->
+                </div>
+                <div class="flex justify-center mt-8 space-x-4">
+                    <button id="prev-testimonial" class="bg-gray-800 text-white p-3 rounded-full hover:bg-gray-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button id="next-testimonial" class="bg-gray-800 text-white p-3 rounded-full hover:bg-gray-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Offer/Guarantee Block -->
+        <section id="guarantee" class="py-20 sm:py-32">
+            <div class="container mx-auto px-6">
+                <div class="fade-in bg-gray-900/50 border border-gray-800 rounded-2xl p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
+                    <div class="flex-shrink-0">
+                        <img src="https://placehold.co/200x200/0A0A0A/3B82F6?text=Garantia" alt="Selo de garantia" class="rounded-full border-4 border-blue-600">
+                    </div>
+                    <div>
+                        <h3 class="text-3xl md:text-4xl font-bold text-white mb-4">Seu Investimento 100% Seguro</h3>
+                        <p class="text-slate-300 text-lg">
+                            Temos tanta confiança na nossa metodologia que oferecemos uma garantia de satisfação total. Se você não ver resultados tangíveis e mensuráveis em 90 dias, nós devolvemos seu dinheiro. Sem burocracia, sem letras miúdas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: FAQ Accordion -->
+        <section id="faq" class="py-20 sm:py-32 bg-black">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Perguntas Frequentes</h3>
+                    <p class="text-slate-400 mt-4 max-w-2xl mx-auto">Respostas diretas para suas dúvidas mais comuns.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4 fade-in" id="faq-accordion">
+                    <!-- FAQ items will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Final CTA -->
+        <section id="cta-final" class="py-20 sm:py-32 animated-gradient">
+            <div class="container mx-auto px-6 text-center">
+                <div class="fade-in">
+                    <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+                        Pronto para Construir a Edição do Futuro da Sua Empresa?
+                    </h2>
+                    <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10">
+                        Não espere a concorrência ditar as regras. O momento de agir e liderar a transformação digital no seu setor é agora.
+                    </p>
+                    <a href="#" class="bg-white text-black font-bold py-4 px-10 rounded-lg text-lg hover:bg-slate-200 transition-transform hover:scale-105 transform inline-block">
+                        AGENDAR UMA DEMONSTRAÇÃO GRATUITA
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center text-slate-500">
+            <p>&copy; 2024 Edição do Futuro. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Fade-in on Scroll Animation ---
+            const faders = document.querySelectorAll('.fade-in');
+            const appearOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+            document.querySelector('#hero .fade-in').classList.add('is-visible');
+
+            // --- Gemini API Feature: Idea Generator ---
+            const generateBtn = document.getElementById('generate-ideas-btn');
+            const businessInput = document.getElementById('business-input');
+            const ideasOutput = document.getElementById('ideas-output');
+            const loadingSpinner = document.getElementById('loading-spinner');
+
+            generateBtn.addEventListener('click', async () => {
+                const businessType = businessInput.value.trim();
+                if (!businessType) {
+                    ideasOutput.innerHTML = `<p class="text-center text-red-400 col-span-full">Por favor, insira um tipo de negócio.</p>`;
+                    return;
+                }
+
+                ideasOutput.innerHTML = '';
+                loadingSpinner.style.display = 'flex';
+                generateBtn.disabled = true;
+                generateBtn.textContent = 'Gerando...';
+
+                const prompt = `Para um negócio no setor de "${businessType}", gere 3 ideias inovadoras e acionáveis sobre como eles podem usar IA, automação ou análise de dados para ganhar uma vantagem competitiva.`;
+                
+                try {
+                    const ideas = await callGemini(prompt);
+                    displayIdeas(ideas);
+                } catch (error) {
+                    console.error('Error calling Gemini API:', error);
+                    ideasOutput.innerHTML = `<p class="text-center text-red-400 col-span-full">Ocorreu um erro ao gerar as ideias. Por favor, tente novamente mais tarde.</p>`;
+                } finally {
+                    loadingSpinner.style.display = 'none';
+                    generateBtn.disabled = false;
+                    generateBtn.textContent = 'Gerar Ideias';
+                }
+            });
+
+            async function callGemini(prompt, retries = 3, delay = 1000) {
+                // This function calls the Gemini API to generate text.
+                // It requests a structured JSON response for easy parsing.
+                let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = {
+                    contents: chatHistory,
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "ARRAY",
+                            items: {
+                                type: "OBJECT",
+                                properties: {
+                                    "title": { "type": "STRING" },
+                                    "description": { "type": "STRING" }
+                                },
+                                required: ["title", "description"]
+                            }
+                        }
+                    }
+                };
+                
+                const apiKey = ""; // API key is handled by the environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            const jsonText = result.candidates[0].content.parts[0].text;
+                            return JSON.parse(jsonText);
+                        } else {
+                           throw new Error("Resposta da API inválida ou vazia.");
+                        }
+                    } catch (error) {
+                        console.error(`Attempt ${i + 1} failed:`, error);
+                        if (i < retries - 1) {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2; // Exponential backoff
+                        } else {
+                            throw error; // Rethrow after final attempt
+                        }
+                    }
+                }
+            }
+
+            function displayIdeas(ideas) {
+                ideasOutput.innerHTML = '';
+                if (!ideas || ideas.length === 0) {
+                    ideasOutput.innerHTML = `<p class="text-center text-slate-400 col-span-full">Não foi possível gerar ideias para este setor. Tente ser mais específico.</p>`;
+                    return;
+                }
+                ideas.forEach((idea, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'fade-in bg-gray-900/50 border border-gray-800 p-8 rounded-2xl transition-all duration-300 hover:border-blue-500 hover:shadow-2xl hover:shadow-blue-600/10';
+                    card.style.transitionDelay = `${index * 150}ms`;
+                    card.innerHTML = `
+                        <h4 class="text-2xl font-bold text-white mb-3">${idea.title}</h4>
+                        <p class="text-slate-400">${idea.description}</p>
+                    `;
+                    ideasOutput.appendChild(card);
+                    // Trigger the fade-in animation
+                    setTimeout(() => card.classList.add('is-visible'), 10);
+                });
+            }
+
+            // --- Testimonial Slider ---
+            const testimonials = [
+                { quote: "A parceria com a Edição do Futuro foi um divisor de águas. Nossa eficiência aumentou 40% em seis meses. Impressionante.", author: "Juliana Silva", title: "CEO, InovaTech", avatar: "https://placehold.co/80x80/1E293B/FFFFFF?text=JS" },
+                { quote: "Nunca imaginei que a implementação de IA poderia ser tão acessível e impactante. A equipe nos guiou em cada passo. Recomendo fortemente.", author: "Marcos Andrade", title: "Diretor de Marketing, Alpha Solutions", avatar: "https://placehold.co/80x80/1E293B/FFFFFF?text=MA" },
+                { quote: "O processo é claro, o suporte é incrível e os resultados falam por si. Conseguimos otimizar nossa logística e reduzir custos significativamente.", author: "Carla Pereira", title: "Fundadora, Startup Visionária", avatar: "https://placehold.co/80x80/1E293B/FFFFFF?text=CP" }
+            ];
+            let currentTestimonial = 0;
+            const sliderContainer = document.getElementById('testimonial-slider');
+            const nextBtn = document.getElementById('next-testimonial');
+            const prevBtn = document.getElementById('prev-testimonial');
+
+            function renderTestimonial(index) {
+                const testimonial = testimonials[index];
+                sliderContainer.innerHTML = `<div class="transition-opacity duration-500" style="opacity: 0;"><img src="${testimonial.avatar}" alt="Avatar de ${testimonial.author}" class="w-20 h-20 rounded-full mx-auto mb-6 border-2 border-slate-600"><blockquote class="text-xl md:text-2xl text-white italic mb-6">“${testimonial.quote}”</blockquote><div class="font-bold text-slate-300">${testimonial.author}</div><div class="text-slate-500">${testimonial.title}</div></div>`;
+                setTimeout(() => { sliderContainer.firstElementChild.style.opacity = 1; }, 10);
+            }
+            function showNext() { currentTestimonial = (currentTestimonial + 1) % testimonials.length; renderTestimonial(currentTestimonial); }
+            function showPrev() { currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length; renderTestimonial(currentTestimonial); }
+            nextBtn.addEventListener('click', showNext);
+            prevBtn.addEventListener('click', showPrev);
+            renderTestimonial(0);
+
+            // --- FAQ Accordion ---
+            const faqs = [
+                { question: "Para que tipo de empresa é essa solução?", answer: "Nossas soluções são modulares e adaptáveis para empresas de todos os tamanhos, de startups em crescimento a corporações estabelecidas que buscam inovar. O principal requisito é a vontade de evoluir." },
+                { question: "Quanto tempo leva para ver os primeiros resultados?", answer: "Embora a transformação completa seja um processo contínuo, nossos clientes normalmente começam a ver 'quick wins' e melhorias de eficiência nas primeiras 4 a 6 semanas de implementação." },
+                { question: "Preciso ter conhecimento técnico em IA?", answer: "Absolutamente não. Nossa missão é democratizar o acesso à tecnologia de ponta. Cuidamos de toda a complexidade técnica para que você possa focar nos resultados de negócio." },
+                { question: "Qual é o investimento necessário?", answer: "O investimento varia conforme o escopo do projeto. Oferecemos uma sessão de diagnóstico gratuita para entender suas necessidades e montar uma proposta personalizada e sem compromisso." }
+            ];
+            const accordionContainer = document.getElementById('faq-accordion');
+            faqs.forEach((faq, index) => {
+                const item = document.createElement('div');
+                item.className = 'border border-gray-800 rounded-lg';
+                item.innerHTML = `<h2><button type="button" class="accordion-button flex items-center justify-between w-full p-6 font-medium text-left text-white" aria-expanded="false" aria-controls="faq-panel-${index}"><span>${faq.question}</span><span class="accordion-icon text-blue-500"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg></span></button></h2><div id="faq-panel-${index}" class="accordion-content grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out"><div class="overflow-hidden"><p class="p-6 pt-0 text-slate-400">${faq.answer}</p></div></div>`;
+                accordionContainer.appendChild(item);
+            });
+            accordionContainer.addEventListener('click', (e) => {
+                const button = e.target.closest('.accordion-button');
+                if (button) {
+                    const content = button.parentElement.nextElementSibling;
+                    const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                    button.setAttribute('aria-expanded', !isExpanded);
+                    if (!isExpanded) { content.classList.remove('grid-rows-[0fr]'); content.classList.add('grid-rows-[1fr]'); } 
+                    else { content.classList.remove('grid-rows-[1fr]'); content.classList.add('grid-rows-[0fr]'); }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
